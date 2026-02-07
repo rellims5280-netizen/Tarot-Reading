@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mystic Tarot Reading</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0a0a0f;
+            --bg-card: #1a1a2e;
+            --accent-gold: #d4af37;
+            --accent-purple: #8b5cf6;
+            --accent-blue: #3b82f6;
+            --text-primary: #e8e8f0;
+            --text-secondary: #a8a8b8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            background: var(--bg-dark);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(ellipse at 20% 30%, rgba(139, 92, 246, 0.1) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 70%, rgba(212, 175, 55, 0.08) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 3s infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 4rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--accent-gold), var(--accent-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 20px;
+            letter-spacing: 3px;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        .subtitle {
+            font-size: 1.3rem;
+            color: var(--text-secondary);
+            letter-spacing: 2px;
+            animation: fadeInUp 1s ease-out 0.2s both;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .card-section {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 60px;
+            perspective: 1000px;
+        }
+
+        .card-back {
+            width: 280px;
+            height: 480px;
+            background: linear-gradient(135deg, var(--bg-card), #252540);
+            border: 2px solid var(--accent-gold);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        }
+
+        .card-back::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            right: 20px;
+            bottom: 20px;
+            border: 1px solid var(--accent-gold);
+            border-radius: 8px;
+        }
+
+        .card-back:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 30px 80px rgba(212, 175, 55, 0.3);
+        }
+
+        .card-pattern {
+            font-size: 120px;
+            opacity: 0.3;
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .draw-button {
+            background: linear-gradient(135deg, var(--accent-gold), var(--accent-purple));
+            border: none;
+            color: white;
+            font-family: 'Cinzel', serif;
+            font-size: 1.2rem;
+            font-weight: 600;
+            padding: 18px 50px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            letter-spacing: 2px;
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3);
+            display: block;
+            margin: 0 auto;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+                box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3);
+            }
+            50% {
+                transform: scale(1.05);
+                box-shadow: 0 15px 40px rgba(212, 175, 55, 0.5);
+            }
+        }
+
+        .draw-button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 15px 50px rgba(212, 175, 55, 0.5);
+        }
+
+        .draw-button:active {
+            transform: scale(0.98);
+        }
+
+        .card-reveal {
+            max-width: 800px;
+            margin: 60px auto;
+            background: var(--bg-card);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 16px;
+            padding: 50px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.6s ease-out;
+            pointer-events: none;
+        }
+
+        .card-reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+
+        .card-name {
+            font-family: 'Cinzel', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--accent-gold), var(--accent-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .card-orientation {
+            text-align: center;
+            font-size: 1.1rem;
+            color: var(--accent-gold);
+            font-style: italic;
+            margin-bottom: 30px;
+            letter-spacing: 1px;
+        }
+
+        .card-info {
+            display: grid;
+            gap: 30px;
+        }
+
+        .info-section {
+            border-left: 3px solid var(--accent-gold);
+            padding-left: 25px;
+        }
+
+        .info-title {
+            font-family: 'Cinzel', serif;
+            font-size: 1.4rem;
+            color: var(--accent-gold);
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        .info-content {
+            font-size: 1.15rem;
+            line-height: 1.8;
+            color: var(--text-secondary);
+        }
+
+        .keywords {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 15px;
+        }
+
+        .keyword {
+            background: rgba(212, 175, 55, 0.1);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            padding: 8px 18px;
+            border-radius: 20px;
+            font-size: 0.95rem;
+            color: var(--accent-gold);
+        }
+
+        .flip-animation {
+            animation: flip 0.6s ease-in-out;
+        }
+
+        @keyframes flip {
+            0% { transform: rotateY(0deg); }
+            50% { transform: rotateY(90deg); }
+            100% { transform: rotateY(0deg); }
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .subtitle {
+                font-size: 1rem;
+            }
+
+            .card-back {
+                width: 220px;
+                height: 380px;
+            }
+
+            .card-reveal {
+                padding: 30px;
+            }
+
+            .card-name {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="stars" id="stars"></div>
+    
+    <div class="container">
+        <header>
+            <h1>MYSTIC TAROT</h1>
+            <p class="subtitle">Discover Your Daily Card</p>
+        </header>
+
+        <div class="card-section">
+            <div class="card-back" id="cardBack" onclick="drawCard()">
+                <div class="card-pattern">✦</div>
+            </div>
+        </div>
+
+        <button class="draw-button" id="drawButton" onclick="drawCard()">Draw Your Card</button>
+
+        <div class="card-reveal" id="cardReveal">
+            <h2 class="card-name" id="cardName"></h2>
+            <p class="card-orientation" id="cardOrientation"></p>
+            <div class="card-info">
+                <div class="info-section">
+                    <h3 class="info-title">Meaning</h3>
+                    <p class="info-content" id="cardMeaning"></p>
+                </div>
+                <div class="info-section">
+                    <h3 class="info-title">Interpretation</h3>
+                    <p class="info-content" id="cardInterpretation"></p>
+                </div>
+                <div class="info-section">
+                    <h3 class="info-title">Key Themes</h3>
+                    <div class="keywords" id="cardKeywords"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Tarot card data
+        const tarotCards = [
+            {
+                name: "The Fool",
+                meaning: "The Fool represents new beginnings, innocence, and spontaneity. This card embodies the spirit of adventure and the willingness to take a leap of faith into the unknown.",
+                upright: "New beginnings, optimism, trust in life, adventure, potential, freedom from convention, taking a risk, naiveté, spontaneity.",
+                reversed: "Recklessness, taken advantage of, inconsideration, foolishness, chaos, lack of direction, naivety, poor judgment.",
+                keywords: ["New Beginnings", "Adventure", "Innocence", "Freedom", "Spontaneity"]
+            },
+            {
+                name: "The Magician",
+                meaning: "The Magician symbolizes manifestation, resourcefulness, and power. This card represents the ability to turn dreams into reality through willpower and skill.",
+                upright: "Manifestation, resourcefulness, power, inspired action, desire, creation, skill, ability, concentration.",
+                reversed: "Manipulation, poor planning, untapped talents, trickery, illusion, out of touch with reality, wasted potential.",
+                keywords: ["Manifestation", "Power", "Skill", "Resourcefulness", "Action"]
+            },
+            {
+                name: "The High Priestess",
+                meaning: "The High Priestess represents intuition, sacred knowledge, and the subconscious mind. She is the guardian of hidden wisdom and inner mysteries.",
+                upright: "Intuition, sacred knowledge, divine feminine, the subconscious mind, inner voice, spiritual insight, mystery.",
+                reversed: "Secrets, disconnected from intuition, withdrawal and silence, repressed feelings, hidden agendas, need to listen to inner voice.",
+                keywords: ["Intuition", "Mystery", "Wisdom", "Inner Voice", "Subconscious"]
+            },
+            {
+                name: "The Empress",
+                meaning: "The Empress embodies fertility, nurture, and abundance. She represents the creative force of nature and maternal care.",
+                upright: "Femininity, beauty, nature, nurturing, abundance, fertility, creative expression, sensuality, harmony.",
+                reversed: "Creative block, dependence on others, smothering, lack of growth, lack of progress, emptiness, overbearing tendencies.",
+                keywords: ["Abundance", "Nurture", "Fertility", "Nature", "Creativity"]
+            },
+            {
+                name: "The Emperor",
+                meaning: "The Emperor represents authority, structure, and control. This card embodies leadership, stability, and the establishment of order.",
+                upright: "Authority, establishment, structure, father figure, solid foundation, leadership, control, rationality, discipline.",
+                reversed: "Domination, excessive control, lack of discipline, inflexibility, rigidity, abuse of power, tyranny.",
+                keywords: ["Authority", "Structure", "Leadership", "Control", "Stability"]
+            },
+            {
+                name: "The Hierophant",
+                meaning: "The Hierophant symbolizes tradition, conformity, and spiritual guidance. This card represents institutional knowledge and conventional wisdom.",
+                upright: "Spiritual wisdom, religious beliefs, conformity, tradition, institutions, group identification, education.",
+                reversed: "Personal beliefs, freedom, challenging the status quo, rebellion, unconventional lifestyle, reversed values.",
+                keywords: ["Tradition", "Wisdom", "Spiritual Guidance", "Conformity", "Education"]
+            },
+            {
+                name: "The Lovers",
+                meaning: "The Lovers represent love, harmony, and relationships. This card symbolizes meaningful connections and important choices in matters of the heart.",
+                upright: "Love, harmony, relationships, values alignment, choices, soulmates, perfect union, moral lessons, major decisions.",
+                reversed: "Self-love, disharmony, imbalance, misalignment of values, conflicting interests, struggling relationship, detachment.",
+                keywords: ["Love", "Harmony", "Choices", "Relationships", "Union"]
+            },
+            {
+                name: "The Chariot",
+                meaning: "The Chariot represents willpower, determination, and victory. This card embodies the triumph achieved through focus and perseverance.",
+                upright: "Control, willpower, success, determination, direction, ambition, hard work paying off, overcoming obstacles.",
+                reversed: "Self-discipline, opposition, lack of direction, scattered energy, aggression, coercion, powerlessness.",
+                keywords: ["Willpower", "Victory", "Determination", "Control", "Success"]
+            },
+            {
+                name: "Strength",
+                meaning: "Strength represents inner strength, courage, and compassion. This card shows that true power comes from gentleness and self-control.",
+                upright: "Strength, courage, persuasion, influence, compassion, inner power, gentle control, resilience, fortitude.",
+                reversed: "Inner strength, self-doubt, low energy, raw emotion, weakness, insecurity, feeling inadequate.",
+                keywords: ["Courage", "Inner Strength", "Compassion", "Patience", "Control"]
+            },
+            {
+                name: "The Hermit",
+                meaning: "The Hermit symbolizes introspection, solitude, and inner guidance. This card represents the search for truth through withdrawal and contemplation.",
+                upright: "Soul-searching, introspection, being alone, inner guidance, spiritual enlightenment, self-reflection, contemplation.",
+                reversed: "Isolation, loneliness, withdrawal, paranoia, exile, being anti-social, rejected, losing your way.",
+                keywords: ["Introspection", "Solitude", "Wisdom", "Guidance", "Contemplation"]
+            },
+            {
+                name: "Wheel of Fortune",
+                meaning: "The Wheel of Fortune represents cycles, destiny, and turning points. This card embodies the ever-changing nature of life and karmic lessons.",
+                upright: "Good luck, karma, life cycles, destiny, a turning point, change, fortune, inevitable fate.",
+                reversed: "Bad luck, resistance to change, breaking cycles, lack of control, unwelcome changes, setbacks.",
+                keywords: ["Destiny", "Change", "Cycles", "Fortune", "Karma"]
+            },
+            {
+                name: "Justice",
+                meaning: "Justice represents fairness, truth, and the law of cause and effect. This card embodies accountability and balanced judgment.",
+                upright: "Justice, fairness, truth, cause and effect, law, karmic justice, balanced mind, integrity, honesty.",
+                reversed: "Unfairness, lack of accountability, dishonesty, unethical behavior, avoiding consequences, imbalanced judgement.",
+                keywords: ["Fairness", "Truth", "Law", "Accountability", "Balance"]
+            },
+            {
+                name: "The Hanged Man",
+                meaning: "The Hanged Man represents surrender, letting go, and new perspectives. This card symbolizes the wisdom gained through sacrifice and pause.",
+                upright: "Pause, surrender, letting go, new perspectives, waiting, uncertainty, lack of direction, sacrifice, contemplation.",
+                reversed: "Delays, resistance, stalling, indecision, stagnation, avoiding sacrifice, not learning the lesson.",
+                keywords: ["Surrender", "Perspective", "Pause", "Sacrifice", "Letting Go"]
+            },
+            {
+                name: "Death",
+                meaning: "Death represents transformation, endings, and new beginnings. This card symbolizes necessary change and the cycle of life.",
+                upright: "Endings, change, transformation, transition, letting go, release, clearing out, metamorphosis, renewal.",
+                reversed: "Resistance to change, inability to move on, stagnation, decay, fear of change, repeating negative patterns.",
+                keywords: ["Transformation", "Endings", "Change", "Release", "Renewal"]
+            },
+            {
+                name: "Temperance",
+                meaning: "Temperance represents balance, moderation, and patience. This card embodies harmony achieved through the middle path.",
+                upright: "Balance, moderation, patience, purpose, meaning, alchemy, tranquility, harmonious relationships, soulfulness.",
+                reversed: "Imbalance, excess, self-healing, realignment, lacking purpose, going to extremes, clashing of interests.",
+                keywords: ["Balance", "Moderation", "Patience", "Harmony", "Purpose"]
+            },
+            {
+                name: "The Devil",
+                meaning: "The Devil represents bondage, addiction, and materialism. This card symbolizes the chains we place upon ourselves and shadow aspects.",
+                upright: "Shadow self, attachment, addiction, restriction, sexuality, materialism, playfulness, bondage, feeling trapped.",
+                reversed: "Releasing limiting beliefs, exploring dark thoughts, detachment, freedom from restraints, reclaiming power.",
+                keywords: ["Bondage", "Materialism", "Shadow", "Addiction", "Restriction"]
+            },
+            {
+                name: "The Tower",
+                meaning: "The Tower represents sudden change, upheaval, and revelation. This card symbolizes the destruction of false foundations.",
+                upright: "Sudden change, upheaval, chaos, revelation, awakening, disaster, destruction of false beliefs, paradigm shift.",
+                reversed: "Personal transformation, fear of change, averting disaster, delayed catastrophe, resisting change.",
+                keywords: ["Upheaval", "Revelation", "Chaos", "Awakening", "Destruction"]
+            },
+            {
+                name: "The Star",
+                meaning: "The Star represents hope, faith, and renewal. This card embodies healing, inspiration, and connection to the divine.",
+                upright: "Hope, faith, purpose, renewal, spirituality, healing, serenity, inspiration, generosity, calm.",
+                reversed: "Lack of faith, despair, self-trust, disconnection, discouragement, insecurity, overwhelmed.",
+                keywords: ["Hope", "Faith", "Healing", "Inspiration", "Renewal"]
+            },
+            {
+                name: "The Moon",
+                meaning: "The Moon represents illusion, intuition, and the subconscious. This card symbolizes the mysteries that lie beneath the surface.",
+                upright: "Illusion, fear, anxiety, subconscious, intuition, dreams, confusion, deception, hidden things.",
+                reversed: "Release of fear, repressed emotion, inner confusion, unveiling secrets, subsiding anxiety, truth revealed.",
+                keywords: ["Illusion", "Intuition", "Mystery", "Subconscious", "Dreams"]
+            },
+            {
+                name: "The Sun",
+                meaning: "The Sun represents success, vitality, and joy. This card embodies warmth, positivity, and the light of consciousness.",
+                upright: "Positivity, fun, warmth, success, vitality, joy, confidence, self-expression, good fortune, optimism.",
+                reversed: "Inner child, feeling down, overly optimistic, unrealistic expectations, conceitedness, sadness.",
+                keywords: ["Success", "Joy", "Vitality", "Positivity", "Confidence"]
+            },
+            {
+                name: "Judgement",
+                meaning: "Judgement represents reflection, reckoning, and awakening. This card symbolizes the moment of truth and inner calling.",
+                upright: "Judgement, rebirth, inner calling, absolution, reflection, reckoning, awakening, renewal, decisiveness.",
+                reversed: "Self-doubt, inner critic, ignoring the call, self-loathing, lack of self-awareness, feeling judged.",
+                keywords: ["Reflection", "Awakening", "Rebirth", "Calling", "Judgement"]
+            },
+            {
+                name: "The World",
+                meaning: "The World represents completion, accomplishment, and cosmic consciousness. This card embodies fulfillment and unity.",
+                upright: "Completion, integration, accomplishment, travel, fulfillment, sense of belonging, wholeness, cosmic consciousness.",
+                reversed: "Seeking personal closure, short-cuts, delays, incompletion, lack of closure, unfinished business.",
+                keywords: ["Completion", "Accomplishment", "Fulfillment", "Unity", "Success"]
+            }
+        ];
+
+        // Create stars
+        function createStars() {
+            const starsContainer = document.getElementById('stars');
+            for (let i = 0; i < 100; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.width = Math.random() * 2 + 1 + 'px';
+                star.style.height = star.style.width;
+                star.style.animationDelay = Math.random() * 3 + 's';
+                starsContainer.appendChild(star);
+            }
+        }
+
+        // Draw card function
+        function drawCard() {
+            console.log('Draw card clicked!'); // Debug log
+            
+            const randomCard = tarotCards[Math.floor(Math.random() * tarotCards.length)];
+            const isReversed = Math.random() < 0.5; // 50% chance of reversed
+            
+            const cardBack = document.getElementById('cardBack');
+            const cardReveal = document.getElementById('cardReveal');
+            const drawButton = document.getElementById('drawButton');
+
+            // Animate card flip
+            cardBack.classList.add('flip-animation');
+            
+            setTimeout(function() {
+                // Populate card data
+                document.getElementById('cardName').textContent = randomCard.name;
+                document.getElementById('cardOrientation').textContent = isReversed ? '(Reversed)' : '(Upright)';
+                document.getElementById('cardMeaning').textContent = randomCard.meaning;
+                
+                // Show only the relevant interpretation
+                const interpretation = isReversed ? randomCard.reversed : randomCard.upright;
+                document.getElementById('cardInterpretation').textContent = interpretation;
+                
+                // Populate keywords
+                const keywordsContainer = document.getElementById('cardKeywords');
+                keywordsContainer.innerHTML = '';
+                randomCard.keywords.forEach(function(keyword) {
+                    const span = document.createElement('span');
+                    span.className = 'keyword';
+                    span.textContent = keyword;
+                    keywordsContainer.appendChild(span);
+                });
+
+                // Show reveal
+                cardReveal.classList.add('active');
+                drawButton.textContent = 'Draw Another Card';
+                
+                cardBack.classList.remove('flip-animation');
+            }, 300);
+        }
+
+        // Initialize stars when page loads
+        window.onload = function() {
+            createStars();
+        };
+    </script>
+</body>
+</html>
